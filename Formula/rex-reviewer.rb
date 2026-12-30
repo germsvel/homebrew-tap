@@ -12,10 +12,11 @@ class RexReviewer < Formula
     libexec.install "rex_reviewer"
 
     # The opt path survives upgrades. Never write to a user's config at brew install time.
+    target = Shellwords.escape((opt_libexec/"rex_reviewer").to_s)
     (bin/"rex-reviewer").write <<~SH
       #!/bin/sh
       set -eu
-      target=#{Shellwords.escape((opt_libexec/"rex_reviewer").to_s)}
+      target=#{target}
       config=${XDG_CONFIG_HOME:-"$HOME/.config"}/rex
       link=$config/rex_reviewer
 
