@@ -1,4 +1,4 @@
-# German's Homebrew tap
+# germsvel's Homebrew tap
 
 ## rex-reviewer
 
